@@ -4,35 +4,33 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Aurora-scape</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet" />
+    <title>Aurora-scape</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
-    <div id="ui">
-        <header>
-            <h1>The Aurora-scape</h1>
-            <p>Click anywhere to awaken the music and explore each adventure.</p>
-        </header>
-        <section id="scene-label"></section>
-        <div id="controls">
-            <p>
-                Tap the terrain to move Aurora, or use the arrow keys. Every world hides
-                a glowing exit—find it to journey on!
-            </p>
-        </div>
-        <footer>
-            <small>
-                Add your own ambient soundtrack by placing an <code>ambient.mp3</code>
-                file inside <code>assets/audio/</code>.
-            </small>
-        </footer>
-    </div>
-    <canvas id="aurora-canvas"></canvas>
-    <script type="module" src="main.js"></script>
+    <script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+        import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+        import * as Tone from 'https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js';
+        window.THREE = THREE;
+        window.OrbitControls = OrbitControls;
+        window.Tone = Tone;
+    </script>
+
+    <script type="module" src="./main.js"></script>
 </body>
 
 </html>
